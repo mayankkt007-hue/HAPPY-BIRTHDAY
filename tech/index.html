@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Birthday Diva 🎂</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #ffefba 0%, #ffffff 40%, #ffdde1 100%);
+      overflow: hidden;
+    }
+
+    .birthday-app {
+      position: relative;
+      width: 100%;
+      max-width: 450px;
+      padding: 24px 16px 32px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.15);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* background confetti dots */
+    .confetti {
+      position: absolute;
+      inset: -40px;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle, #ff9a9e 0 2px, transparent 3px),
+        radial-gradient(circle, #fad0c4 0 2px, transparent 3px),
+        radial-gradient(circle, #fbc2eb 0 2px, transparent 3px),
+        radial-gradient(circle, #a18cd1 0 2px, transparent 3px);
+      background-size: 90px 90px;
+      mix-blend-mode: screen;
+      opacity: 0;
+      animation: confetti-fall 6s linear infinite;
+      animation-play-state: paused;
+    }
+
+    @keyframes confetti-fall {
+      0% {
+        transform: translateY(-10px);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(40px);
+        opacity: 0.1;
+      }
+    }
+
+    /* PARTY POPPER BURSTS */
+    .poppers {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0;
+      transition: opacity 0.25s ease-out;
+    }
+
+    .popper {
+      position: absolute;
+      bottom: 45%;
+      width: 18px;
+      height: 28px;
+      transform-origin: center bottom;
+    }
+
+    .popper-body {
+      width: 0;
+      height: 0;
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-top: 22px solid #ff4f81;
+      transform: rotate(15deg);
+      filter: drop-shadow(0 0 4px rgba(0,0,0,0.25));
+    }
+
+    .popper-strip {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 3px;
+      height: 12px;
+      background: linear-gradient(180deg, #ffbe0b, #ff4f81);
+      border-radius: 999px;
+    }
+
+    .popper-piece {
+      position: absolute;
+      width: 6px;
+      height: 10px;
+      border-radius: 2px;
+      background: #ffbe0b;
+      opacity: 0;
+      transform-origin: center;
+      animation: popper-piece 0.9s ease-out forwards;
+    }
+
+    .popper-piece:nth-child(3) { background: #3a86ff; }
+    .popper-piece:nth-child(4) { background: #ff006e; }
+    .popper-piece:nth-child(5) { background: #8338ec; }
+
+    @keyframes popper-piece {
+      0% {
+        transform: translate(0, 0) scale(0.4) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--tx), var(--ty)) scale(1) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+
+    /* SPARKLE STARS FALLING */
+    .sparkles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      opacity: 0;
+      transition: opacity 0.4s ease-out;
+    }
+
+    .sparkle {
+      position: absolute;
+      top: -10%;
+      width: 10px;
+      height: 10px;
+      background: radial-gradient(circle, #fff 0%, #ffe066 40%, #ff4f81 100%);
+      clip-path: polygon(
+        50% 0%,
+        61% 35%,
+        98% 35%,
+        68% 57%,
+        79% 91%,
+        50% 70%,
+        21% 91%,
+        32% 57%,
+        2% 35%,
+        39% 35%
+      );
+      opacity: 0;
+      animation: sparkle-fall linear forwards;
+    }
+
+    @keyframes sparkle-fall {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.6);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(120%) translateX(var(--sx)) scale(1);
+        opacity: 0;
+      }
+    }
+
+    .header-text {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #ff4f81;
+      font-weight: 600;
+      animation: fade-in-down 1s ease-out;
+    }
+
+    @keyframes fade-in-down {
+      0% {
+        opacity: 0;
+        transform: translateY(-12px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      font-size: 1.8rem;
+      line-height: 1.3;
+      margin-bottom: 4px;
+      color: #333;
+      animation: fade-in 1.2s ease-out;
+    }
+
+    h1 span.name {
+      background: linear-gradient(120deg, #ff4f81, #ff9a9e);
+      -webkit-background-clip: text;
+      color: transparent;
+      font-weight: 700;
+    }
+
+    h2 {
+      position: relative;
+      z-index: 1;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #555;
+      margin-bottom: 16px;
+      animation: fade-in 1.2s ease-out 0.1s both;
+    }
+
+    .subtitle {
+      position: relative;
+      z-index: 1;
+      font-size: 0.9rem;
+      color: #777;
+      margin-bottom: 18px;
+      animation: fade-in 1.3s ease-out 0.2s both;
+    }
+
+    @keyframes fade-in {
+      0% {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .stage {
+      position: relative;
+      z-index: 1;
+      margin: 0 auto 18px;
+      width: 220px;
+      height: 220px;
+      perspective: 900px;
+    }
+
+    .cake-wrapper {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px) rotateX(10deg);
+      }
+      50% {
+        transform: translateY(-6px) rotateX(14deg);
+      }
+    }
+
+    .plate {
+      position: absolute;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 210px;
+      height: 40px;
+      background: radial-gradient(circle at top, #ffffff 0%, #f1f1f1 60%, #d6d6d6 100%);
+      border-radius: 50%;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.18);
+    }
+
+    .cake {
+      position: absolute;
+      left: 50%;
+      bottom: 52px;
+      transform: translateX(-50%);
+      width: 140px;
+      height: 90px;
+    }
+
+    .cake-layer {
+      position: absolute;
+      width: 100%;
+      border-radius: 18px 18px 14px 14px;
+      box-shadow: 0 10px 0 rgba(0,0,0,0.08);
+    }
+
+    .cake-layer.bottom {
+      height: 52px;
+      background: linear-gradient(180deg, #ffb6c1, #ff9a9e);
+      bottom: 0;
+    }
+
+    .cake-layer.top {
+      height: 40px;
+      background: linear-gradient(180deg, #ffe5ec, #ffccd5);
+      bottom: 40px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+    }
+
+    .icing-drip {
+      position: absolute;
+      top: -8px;
+      left: 0;
+      width: 100%;
+      height: 22px;
+      background: #ffffff;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .icing-drip::before,
+    .icing-drip::after {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 26px;
+      background: #ffffff;
+      border-radius: 0 0 22px 22px;
+    }
+
+    .icing-drip::before {
+      left: 30px;
+      animation: drip 3s infinite ease-in-out;
+    }
+    .icing-drip::after {
+      right: 30px;
+      animation: drip 3s infinite ease-in-out 1.3s;
+    }
+
+    @keyframes drip {
+      0%, 100% {
+        transform: translateY(-4px);
+      }
+      50% {
+        transform: translateY(4px);
+      }
+    }
+
+    .sprinkles {
+      position: absolute;
+      inset: 6px 12px;
+    }
+
+    .sprinkles span {
+      position: absolute;
+      width: 6px;
+      height: 2px;
+      border-radius: 4px;
+      background: #ff4f81;
+      transform: rotate(25deg);
+    }
+
+    .sprinkles span:nth-child(2) {
+      top: 10px;
+      left: 26px;
+      background: #ffbe0b;
+      transform: rotate(-18deg);
+    }
+
+    .sprinkles span:nth-child(3) {
+      top: 18px;
+      right: 24px;
+      background: #3a86ff;
+      transform: rotate(32deg);
+    }
+
+    .sprinkles span:nth-child(4) {
+      bottom: 6px;
+      left: 34px;
+      background: #8338ec;
+      transform: rotate(-30deg);
+    }
+
+    .sprinkles span:nth-child(5) {
+      bottom: 14px;
+      right: 30px;
+      background: #ff006e;
+      transform: rotate(12deg);
+    }
+
+    .candle {
+      position: absolute;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 52px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #ff4f81 0 5px,
+        #ffffff 5px 10px
+      );
+      border-radius: 10px;
+      box-shadow: 0 8px 0 rgba(0,0,0,0.15);
+    }
+
+    .wick {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 10px;
+      background: #333;
+      border-radius: 2px;
+    }
+
+    .flame {
+      position: absolute;
+      top: -26px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 28px;
+      background: radial-gradient(circle at 30% 30%, #ffffff 0%, #ffe066 40%, #ff9a00 100%);
+      border-radius: 50% 50% 50% 50%;
+      transform-origin: center bottom;
+      box-shadow:
+        0 0 12px rgba(255, 190, 92, 0.9),
+        0 0 24px rgba(255, 190, 92, 0.5);
+      animation: flicker 0.18s infinite alternate;
+    }
+
+    @keyframes flicker {
+      0% {
+        transform: translateX(-50%) rotate(-2deg) scale(1);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateX(-50%) rotate(2deg) scale(1.05);
+        opacity: 1;
+      }
+    }
+
+    .flame.hidden {
+      animation: fade-out-flame 0.4s forwards;
+    }
+
+    @keyframes fade-out-flame {
+      to {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-10px) scale(0.2);
+        box-shadow: 0 0 0 rgba(0,0,0,0);
+      }
+    }
+
+    .glow {
+      position: absolute;
+      top: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70px;
+      height: 80px;
+      background: radial-gradient(circle, rgba(255, 221, 158, 0.7) 0%, transparent 70%);
+      opacity: 0.7;
+      mix-blend-mode: screen;
+      animation: glow-pulse 1.2s ease-in-out infinite alternate;
+    }
+
+    .glow.off {
+      animation: fade-out-glow 0.5s forwards;
+    }
+
+    @keyframes glow-pulse {
+      0% {
+        opacity: 0.5;
+        transform: translateX(-50%) scale(0.85);
+      }
+      100% {
+        opacity: 0.9;
+        transform: translateX(-50%) scale(1.05);
+      }
+    }
+
+    @keyframes fade-out-glow {
+      to {
+        opacity: 0;
+        transform: translateX(-50%) scale(0.5);
+      }
+    }
+
+    .message {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      color: #555;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(255, 250, 252, 0.9);
+      border: 1px dashed #ff9a9e;
+      animation: fade-in 1.4s ease-out 0.3s both;
+    }
+
+    .message strong {
+      color: #ff4f81;
+    }
+
+    .controls {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .blow-btn {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: linear-gradient(120deg, #ff4f81, #ff9a9e);
+      box-shadow: 0 14px 22px rgba(255, 79, 129, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .blow-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      filter: brightness(1.05);
+      box-shadow: 0 18px 26px rgba(255, 79, 129, 0.4);
+    }
+
+    .blow-btn:active {
+      transform: translateY(0px) scale(0.98);
+      box-shadow: 0 8px 14px rgba(255, 79, 129, 0.3);
+    }
+
+    .blow-btn span.icon {
+      font-size: 1.2rem;
+    }
+
+    .countdown {
+      min-height: 22px;
+      font-size: 0.9rem;
+      color: #ff4f81;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: #888;
+    }
+
+    .tagline {
+      position: relative;
+      z-index: 1;
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: #999;
+    }
+
+    .tagline span {
+      color: #ff4f81;
+      font-weight: 600;
+    }
+
+    @media (max-width: 480px) {
+      .birthday-app {
+        margin: 16px;
+        padding: 18px 14px 26px;
+      }
+      .stage {
+        width: 190px;
+        height: 190px;
+      }
+      h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="birthday-app">
+    <div class="confetti" id="confetti"></div>
+
+    <!-- party popper bursts -->
+    <div class="poppers" id="poppers"></div>
+
+    <!-- falling sparkles -->
+    <div class="sparkles" id="sparkles"></div>
+
+    <div class="header-text">For Sanjana</div>
+    <h1>HAPPY BIRTHDAY <span class="name">DIVA</span> 🎉</h1>
+    <h2>Wishing you the cutest year ever 💖</h2>
+    <p class="subtitle">Make a wish and then blow out your candle.</p>
+
+    <div class="stage">
+      <div class="cake-wrapper">
+        <div class="plate"></div>
+        <div class="cake">
+          <div class="cake-layer bottom">
+            <div class="sprinkles">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="cake-layer top">
+            <div class="icing-drip"></div>
+          </div>
+
+          <div class="candle">
+            <div class="wick"></div>
+            <div class="glow" id="glow"></div>
+            <div class="flame" id="flame"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="message" id="message">
+      Sanjana, you’re the kind of best friend who turns normal days into core memories.  
+      Today is all about you – your laugh, your chaos, your soft heart, and your main‑character energy.  
+      I hope this year hugs you back with the same love you give everyone around you. ✨
+    </div>
+
+    <div class="controls">
+      <button class="blow-btn" id="blowButton">
+        <span class="icon">💨</span>
+        Blow the candle
+      </button>
+      <div class="countdown" id="countdown"></div>
+      <div class="hint">Blow the candle and make a wish ✨</div>
+      <div class="tagline">
+        Made with <span>♥</span> just for you
+      </div>
+    </div>
+
+    <audio id="popSound" preload="auto">
+      <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4ddacf9c8a.mp3?filename=pop-94319.mp3" type="audio/mpeg" />
+    </audio>
+  </div>
+
+  <script>
+    const blowButton = document.getElementById("blowButton");
+    const countdownEl = document.getElementById("countdown");
+    const flame = document.getElementById("flame");
+    const glow = document.getElementById("glow");
+    const popSound = document.getElementById("popSound");
+    const confetti = document.getElementById("confetti");
+    const messageEl = document.getElementById("message");
+    const poppers = document.getElementById("poppers");
+    const sparkles = document.getElementById("sparkles");
+
+    let blowing = false;
+    let candleOut = false;
+
+    function startCountdown(seconds) {
+      let remaining = seconds;
+      countdownEl.textContent = "Blow in... " + remaining;
+
+      const interval = setInterval(() => {
+        remaining--;
+
+        if (remaining > 0) {
+          countdownEl.textContent = "Blow in... " + remaining;
+        } else {
+          clearInterval(interval);
+          countdownEl.textContent = "Make a wish 🎁";
+          blowOutCandle();
+        }
+      }, 1000);
+    }
+
+    function createPoppers() {
+      poppers.innerHTML = "";
+      const centerX = 50;
+      const baseBottom = 42; // percentage height
+
+      const popperPositions = [32, 50, 68]; // left in %
+      popperPositions.forEach((pos, index) => {
+        const p = document.createElement("div");
+        p.className = "popper";
+        p.style.left = pos + "%";
+        p.style.bottom = baseBottom + "%";
+        p.style.transform = "translateX(-50%) rotate(" + (index - 1) * 15 + "deg)";
+
+        const body = document.createElement("div");
+        body.className = "popper-body";
+
+        const strip = document.createElement("div");
+        strip.className = "popper-strip";
+
+        p.appendChild(body);
+        p.appendChild(strip);
+
+        // pieces
+        const angles = [-60, -30, 0, 30, 60];
+        angles.forEach((angle) => {
+          const piece = document.createElement("div");
+          piece.className = "popper-piece";
+          const dist = 40 + Math.random() * 25;
+          const rad = angle * (Math.PI / 180);
+          const tx = Math.cos(rad) * dist;
+          const ty = -Math.sin(rad) * dist;
+          piece.style.setProperty("--tx", tx + "px");
+          piece.style.setProperty("--ty", ty + "px");
+          piece.style.setProperty("--rot", (Math.random() * 80 - 40) + "deg");
+          piece.style.left = "6px";
+          piece.style.top = "4px";
+          p.appendChild(piece);
+        });
+
+        poppers.appendChild(p);
+      });
+
+      poppers.style.opacity = "1";
+      setTimeout(() => {
+        poppers.style.opacity = "0";
+      }, 1200);
+    }
+
+    function createSparkles() {
+      sparkles.innerHTML = "";
+      const count = 30;
+      for (let i = 0; i < count; i++) {
+        const s = document.createElement("div");
+        s.className = "sparkle";
+        s.style.left = Math.random() * 100 + "%";
+        s.style.animationDuration = 2.5 + Math.random() * 1.8 + "s";
+        s.style.animationDelay = Math.random() * 0.8 + "s";
+        s.style.setProperty("--sx", (Math.random() * 40 - 20) + "px");
+        sparkles.appendChild(s);
+      }
+      sparkles.style.opacity = "1";
+      setTimeout(() => {
+        sparkles.style.opacity = "0";
+      }, 3500);
+    }
+
+    function blowOutCandle() {
+      if (candleOut) return;
+      candleOut = true;
+
+      // Candle animation
+      flame.classList.add("hidden");
+      glow.classList.add("off");
+
+      // Pop sound
+      popSound.currentTime = 0;
+      popSound.play().catch(() => {});
+
+      // Background confetti
+      confetti.style.animationPlayState = "running";
+      confetti.style.opacity = "0.9";
+
+      // Party poppers + sparkles
+      createPoppers();
+      createSparkles();
+
+      // Final message
+      messageEl.textContent =
+        "HAPPY BIRTHDAY DIVA SANJANA! I’m so proud of the person you are and even more excited about the person you’re becoming. Keep shining, I’ve always got your back. 💖";
+    }
+
+    blowButton.addEventListener("click", () => {
+      if (blowing || candleOut) return;
+      blowing = true;
+
+      blowButton.disabled = true;
+      blowButton.style.cursor = "default";
+      blowButton.textContent = "Blowing...";
+
+      startCountdown(3);
+    });
+  </script>
+</body>
+</html>
